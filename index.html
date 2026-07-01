@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Hangman Game</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #141e30, #243b55);
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+```
+    .box {
+        margin-top: 50px;
+        padding: 20px;
+        background: rgba(0,0,0,0.5);
+        display: inline-block;
+        border-radius: 15px;
+    }
+
+    input {
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+    }
+
+    button {
+        padding: 10px;
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .restart {
+        background: red;
+    }
+
+    .hangman {
+        font-size: 20px;
+        white-space: pre;
+    }
+
+    h3 {
+        color: gold;
+    }
+</style>
+```
+
+</head>
+<body>
+
+<div class="box">
+    <h1>🎮 Hangman Game</h1>
+
+```
+<div class="hangman">{{ hangman }}</div>
+
+<h2>Word: {{ display_word }}</h2>
+
+<p>❤️ Chances Left: {{ tries }}</p>
+
+<p>💡 Hint: {{ hint }}</p>
+
+<h3>{{ feedback }}</h3>
+
+<h3>{{ message }}</h3>
+
+<form method="POST">
+    <input type="text"
+           name="guess"
+           maxlength="1"
+           placeholder="Enter a letter"
+           required
+           {% if message %}disabled{% endif %}>
+
+    <button type="submit"
+            {% if message %}disabled{% endif %}>
+        Guess
+    </button>
+</form>
+
+<br>
+
+<a href="/restart">
+    <button type="button" class="restart">
+        🔄 Play Again
+    </button>
+</a>
+```
+
+</div>
+
+<!-- 🎆 Confetti Blast on Win -->
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+{% if message == "🎉 You Win! 🏆" %}
+
+<script>
+    var duration = 3000;
+    var end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 6,
+            angle: 60,
+            spread: 80,
+            origin: { x: 0 }
+        });
+
+        confetti({
+            particleCount: 6,
+            angle: 120,
+            spread: 80,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    }());
+</script>
+
+{% endif %}
+
+</body>
+</html>
